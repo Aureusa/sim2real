@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim2real"
+version = "0.1.0"
+description = "Turn a simulated galaxy image into a mock observation, for any simulation and any telescope."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = ["numpy>=1.24", "scipy>=1.10", "astropy>=5.3", "pypher>=0.7.3"]
+
+[project.optional-dependencies]
+photutils = ["photutils>=1.11"]
+dev = ["pytest", "photutils>=1.11", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
